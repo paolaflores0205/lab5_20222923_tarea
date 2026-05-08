@@ -42,6 +42,14 @@ public class ProductController {
     @PostMapping("/guardar")
     public String guardar(RedirectAttributes attr, Model model,
                           @ModelAttribute("product") @Valid Product product, BindingResult bindingResult) {
+
+        if (product.getName() != null && !product.getName().isEmpty()) {
+            Product p = productRepository.findByName(product.getName());
+            if (p != null && p.getId() != product.getId()) {
+                bindingResult.rejectValue("name", "error.name", "Ya existe un producto con ese nombre");
+            }
+        }
+
         if (!bindingResult.hasErrors()) { //si no hay errores, se realiza el flujo normal
 
             if (product.getId() == 0) {
@@ -49,14 +57,10 @@ public class ProductController {
             } else {
                 attr.addFlashAttribute("msg", "Producto actualizado exitosamente");
             }
-//            employee.setHireDate(new Date()); //le agrego esto porque el hire_date era necesario (not null)
             productRepository.save(product);
             return "redirect:/product/lista";
 
         } else { //hay al menos 1 error
-//            model.addAttribute("listaDepartaments", departmentRepository.findAll());
-//            model.addAttribute("listaManagers", employeeRepository.findAll());
-//            model.addAttribute("listaJobs", jobRepository.findAll());
             return "product/editFrm";
         }
     }
