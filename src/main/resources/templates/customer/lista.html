@@ -34,7 +34,7 @@
                 <th>Acciones</th>
                 <!--            <th></th>-->
             </tr>
-            <tr th:each="tec, info : ${listaCostumer}">
+            <tr th:each="tec, info : ${listaCustomer}">
                 <td th:text="${info.index +1}"></td>
                 <td th:text="${tec.name}"></td>
                 <td th:text="${tec.documentType}"></td>

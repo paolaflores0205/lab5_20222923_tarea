@@ -41,6 +41,21 @@ public class CustomerController {
     @PostMapping("/guardar")
     public String guardar(RedirectAttributes attr, Model model,
                                   @ModelAttribute("customer") @Valid Customer customer, BindingResult bindingResult) {
+
+        if ((customer.getDocument()!=null) && (!customer.getDocument().isEmpty())) {
+            if ("DNI".equals(customer.getDocumentType()) && customer.getDocument().length() != 8) {
+                bindingResult.rejectValue("document", "error.document", "El DNI debe tener exactamente 8 dígitos numéricos");
+            }
+            else if ("RUC".equals(customer.getDocumentType()) && customer.getDocument().length() != 11) {
+                bindingResult.rejectValue("document", "error.document", "El RUC debe tener exactamente 11 dígitos numéricos");
+            }
+        }
+
+        Customer c = customerRepository.findByDocument(customer.getDocument());
+        if (c != null && c.getId() != customer.getId()) {
+            bindingResult.rejectValue("document", "error.document", "Documento debe ser único");
+        }
+
         if (!bindingResult.hasErrors()) { //si no hay errores, se realiza el flujo normal
 
             if (customer.getId() == 0) {
