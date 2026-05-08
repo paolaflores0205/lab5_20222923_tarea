@@ -1,6 +1,7 @@
 package com.example.lab5_20222923.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,7 +25,7 @@ public class Customer {
     private String name;
 
 
-    @Size(min=8,max = 11, message = "Debe tener entre 8 y 11 dígitos numéricos")
+    @Pattern(regexp = "^[0-9]*$", message = "Debe utilizar solo números")
     @NotBlank(message = "El campo no puede estar vacío")
     @Column(name = "document")
     private String document;
